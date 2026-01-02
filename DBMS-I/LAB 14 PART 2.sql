@@ -1,0 +1,94 @@
+--LAB_14 SET OPERATORS PART-B--
+
+--PART B
+
+CREATE TABLE EMP_DATAS(
+	ROLLNO INT,
+	NAME VARCHAR(10)
+);
+
+INSERT INTO EMP_DATAS VALUES(101,'AJAY'),
+(109,'HARESH'),
+(115,'MANISH');
+
+SELECT * FROM EMP_DATAS;
+
+CREATE TABLE CUSTOMER(
+	CID INT,
+	NAME VARCHAR(10)
+);
+
+INSERT INTO CUSTOMER VALUES(5,'AJAY'),
+(7,'HARESH'),
+(5,'MANISH');
+
+SELECT * FROM CUSTOMER;
+
+--1. Display name of persons who is either Employee or Customer.
+SELECT Name
+FROM EMP_DATAS
+UNION
+SELECT Name
+FROM CUSTOMER
+
+--2. Display name of persons who is either Employee or Customer including duplicate data.
+SELECT NAME
+FROM EMP_DATAS
+UNION ALL
+SELECT NAME
+FROM CUSTOMER
+
+--3. Display name of persons who is both Employee as well as Customer.
+SELECT NAME
+FROM EMP_DATAS
+INTERSECT
+SELECT NAME
+FROM CUSTOMER
+
+--4. Display name of persons who are Employee but not Customer.
+SELECT NAME
+FROM EMP_DATAS
+EXCEPT
+SELECT NAME
+FROM CUSTOMER
+
+--5. Display name of persons who are Customer but not Employee. 
+SELECT NAME
+FROM CUSTOMER
+EXCEPT
+SELECT NAME
+FROM EMP_DATAS
+
+
+--PART C--
+--1. Perform all the queries of Part-B but display ID and Name columns instead of Name only.
+SELECT *
+FROM EMP_DATAS
+UNION
+SELECT *
+FROM CUSTOMER
+
+
+SELECT *
+FROM EMP_DATAS
+UNION ALL
+SELECT *
+FROM CUSTOMER
+
+SELECT *
+FROM EMP_DATAS
+INTERSECT
+SELECT *
+FROM CUSTOMER
+
+SELECT *
+FROM EMP_DATAS
+EXCEPT
+SELECT *
+FROM CUSTOMER
+
+SELECT *
+FROM CUSTOMER
+EXCEPT
+SELECT *
+FROM EMP_DATAS
